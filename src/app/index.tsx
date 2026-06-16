@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 
@@ -78,29 +79,34 @@ export default function Index() {
   return (
     <ScrollView contentContainerStyle={styles.containerScrollView}>
       {pokemon.map((pokemon) => (
-        <View
+        <Link
           key={pokemon.name}
-          style={{
-            borderRadius: 16,
-            backgroundColor:
-              colorsByType[
-                pokemon.types[0].type.name as keyof typeof colorsByType
-              ] + 60,
-          }}
+          href={{ pathname: "/details", params: { name: pokemon.name } }}
         >
-          <Text style={styles.name}>{pokemon.name}</Text>
-          <Text style={styles.type}>{pokemon.types[0].type.name}</Text>
-          <View style={styles.containerImageView}>
-            <Image
-              source={{ uri: pokemon.image }}
-              style={{ width: 150, height: 150 }}
-            />
-            <Image
-              source={{ uri: pokemon.imageBack }}
-              style={{ width: 150, height: 150 }}
-            />
+          <View
+            style={{
+              borderRadius: 16,
+              backgroundColor:
+                colorsByType[
+                  pokemon.types[0].type.name as keyof typeof colorsByType
+                ] + 60,
+              padding: 20,
+            }}
+          >
+            <Text style={styles.name}>{pokemon.name}</Text>
+            <Text style={styles.type}>{pokemon.types[0].type.name}</Text>
+            <View style={styles.containerImageView}>
+              <Image
+                source={{ uri: pokemon.image }}
+                style={{ width: 150, height: 150 }}
+              />
+              <Image
+                source={{ uri: pokemon.imageBack }}
+                style={{ width: 150, height: 150 }}
+              />
+            </View>
           </View>
-        </View>
+        </Link>
       ))}
     </ScrollView>
   );
@@ -113,20 +119,23 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 28,
     fontWeight: "bold",
+    textAlign: "center",
   },
   type: {
     fontSize: 20,
     fontWeight: "bold",
     color: "gray",
+    textAlign: "center",
   },
   containerImageView: {
     flexDirection: "row",
+    justifyContent: "center",
   },
   containerGeneralView: {
-    borderRadius: 16,
+    borderRadius: 20,
   },
   containerScrollView: {
     gap: 16,
-    padding: 16,
+    padding: 20,
   },
 });
