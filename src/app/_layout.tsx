@@ -9,6 +9,8 @@ export default function RootLayout() {
         options={{
           title: "Details",
           headerBackButtonDisplayMode: "minimal",
+          presentation: "formSheet",
+          sheetAllowedDetents: [0.5],
         }}
       />
     </Stack>

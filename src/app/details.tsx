@@ -9,6 +9,7 @@ export default function Details() {
   // -- Fetch el item por el nombre
   useEffect(() => {
     // -- fectch metodo
+
     fetchPokemonByName();
   }, [params.name]);
 
@@ -18,6 +19,7 @@ export default function Details() {
         `https://pokeapi.co/api/v2/pokemon/${params.name}`,
       );
       const data = await response.json();
+
       console.log("RESPONSE ", JSON.stringify(data[0]));
     } catch (e) {
       console.log("Error ", e);
